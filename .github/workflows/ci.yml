@@ -1,0 +1,23 @@
+name: Run Shell Scripts on Push
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  run-scripts:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Give execute permission to scripts
+        run: chmod +x *.sh
+
+      - name: Run backup script
+        run: ./auto_backup.sh
+
+      - name: Run service check script
+        run: ./check_services.sh
